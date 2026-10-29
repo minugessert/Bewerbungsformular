@@ -261,8 +261,8 @@ $(document).ready(function () {
 
             const geometry = feature.geometry;
             const p = feature.properties || {};
-            console.log("Stationsdaten:", p);
-            
+            console.log("LADESTATION API-DATEN:", p);
+
             if (!geometry ||
                 geometry.type !== "Point" ||
                 !Array.isArray(geometry.coordinates)) {
