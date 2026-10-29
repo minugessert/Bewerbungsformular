@@ -261,7 +261,8 @@ $(document).ready(function () {
 
             const geometry = feature.geometry;
             const p = feature.properties || {};
-
+            console.log("Stationsdaten:", p);
+            
             if (!geometry ||
                 geometry.type !== "Point" ||
                 !Array.isArray(geometry.coordinates)) {
@@ -293,23 +294,34 @@ $(document).ready(function () {
 
             seen.add(key);
 
+
             const name = getText(
+                p.ChargingStationNames ||
+                p.chargingStationNames ||
+                p.station_name ||
+                p.stationName ||
+                p.StationName ||
+                p.EVSEName ||
+                p.EVSEID ||
+                p.operator_name ||
+                p.OperatorName ||
+                p.operatorName ||
                 p.name ||
                 p.Name ||
-                p.operatorName ||
-                p.OperatorName ||
-                p.operator ||
-                p.title ||
-                p.AddressInfo?.Title
+                p.title
             ) || "Ladestation";
 
             const address = getText(
+                p.AddressInfo?.Title ||
+                p.AddressInfo?.AddressLine1 ||
                 p.address ||
                 p.Address ||
                 p.street ||
                 p.Street ||
-                p.AddressInfo?.Title
+                p.streetName ||
+                p.location
             );
+
 
             stations.push({
                 lat: lat,
