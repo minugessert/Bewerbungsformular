@@ -1,9 +1,9 @@
 
 $(document).ready(function () {
 
-    // ==========================================
-    // FESTE KOORDINATEN
-    // ==========================================
+    // ========================================
+    // KOORDINATEN
+    // ========================================
 
     const LAT = 47.3769;
     const LON = 8.5417;
@@ -13,12 +13,13 @@ $(document).ready(function () {
 
     let map = null;
     let mapMarker = null;
-    let chargingStations = null;
+    let stationsCache = null;
+    let stationsRequest = null;
 
 
-    // ==========================================
-    // 1. KATZENBILD API
-    // ==========================================
+    // ========================================
+    // 1. KATZENBILD
+    // ========================================
 
     $("#cat-button").click(function () {
 
@@ -29,21 +30,21 @@ $(document).ready(function () {
         )
         .done(function (data) {
 
-            if (!data.length || !data[0].url) {
+            const url = data[0]?.url;
+
+            if (!url) {
                 $("#cat-result").text("Kein Bild gefunden.");
                 return;
             }
 
-            const imageUrl = data[0].url;
-
             const image = $("<img>")
-                .attr("src", imageUrl)
+                .attr("src", url)
                 .attr("alt", "Zufälliges Katzenbild")
                 .addClass("img-fluid rounded");
 
             image.on("error", function () {
                 $("#cat-result").text(
-                    "Das Bild konnte nicht angezeigt werden."
+                    "Bild konnte nicht angezeigt werden."
                 );
             });
 
@@ -52,26 +53,28 @@ $(document).ready(function () {
         })
         .fail(function () {
             $("#cat-result").text(
-                "Das Katzenbild konnte nicht geladen werden."
+                "Katzenbild konnte nicht geladen werden."
             );
         });
 
     });
 
 
-    // ==========================================
-    // 2. BITCOIN API
-    // ==========================================
+    // ========================================
+    // 2. BITCOIN-PREIS
+    // ========================================
 
     $("#bitcoin-button").click(function () {
 
         $("#bitcoin-result").text("Preis wird geladen...");
 
-        const url =
-            "https://api.coingecko.com/api/v3/simple/price" +
-            "?ids=bitcoin&vs_currencies=usd,chf";
-
-        $.getJSON(url)
+        $.getJSON(
+            "https://api.coingecko.com/api/v3/simple/price",
+            {
+                ids: "bitcoin",
+                vs_currencies: "usd,chf"
+            }
+        )
         .done(function (data) {
 
             if (!data.bitcoin) {
@@ -81,31 +84,23 @@ $(document).ready(function () {
                 return;
             }
 
-            const usd = data.bitcoin.usd;
-            const chf = data.bitcoin.chf;
+            const usd = new Intl.NumberFormat("en-US", {
+                style: "currency",
+                currency: "USD"
+            }).format(data.bitcoin.usd);
 
-            const usdText = new Intl.NumberFormat(
-                "en-US",
-                {
-                    style: "currency",
-                    currency: "USD"
-                }
-            ).format(usd);
-
-            const chfText = new Intl.NumberFormat(
-                "de-CH",
-                {
-                    style: "currency",
-                    currency: "CHF"
-                }
-            ).format(chf);
+            const chf = new Intl.NumberFormat("de-CH", {
+                style: "currency",
+                currency: "CHF"
+            }).format(data.bitcoin.chf);
 
             $("#bitcoin-result").empty().append(
-                $("<div>").addClass("price-value")
-                    .text("USD: " + usdText),
-
-                $("<div>").addClass("price-value")
-                    .text("CHF: " + chfText)
+                $("<div>")
+                    .addClass("price-value")
+                    .text("USD: " + usd),
+                $("<div>")
+                    .addClass("price-value")
+                    .text("CHF: " + chf)
             );
 
         })
@@ -116,15 +111,14 @@ $(document).ready(function () {
                 : "Bitcoin-Preis konnte nicht geladen werden.";
 
             $("#bitcoin-result").text(message);
-
         });
 
     });
 
 
-    // ==========================================
-    // 3. WETTER API
-    // ==========================================
+    // ========================================
+    // 3. WETTER ZÜRICH
+    // ========================================
 
     $("#weather-button").click(function () {
 
@@ -142,12 +136,12 @@ $(document).ready(function () {
         )
         .done(function (data) {
 
-            const weather = data.daily;
+            const daily = data.daily;
 
-            if (!weather ||
-                weather.temperature_2m_max?.[0] == null ||
-                weather.temperature_2m_min?.[0] == null ||
-                weather.precipitation_sum?.[0] == null) {
+            if (!daily ||
+                daily.temperature_2m_max?.[0] == null ||
+                daily.temperature_2m_min?.[0] == null ||
+                daily.precipitation_sum?.[0] == null) {
 
                 $("#weather-result").text(
                     "Keine Wetterdaten verfügbar."
@@ -155,48 +149,48 @@ $(document).ready(function () {
                 return;
             }
 
-            const max = weather.temperature_2m_max[0];
-            const min = weather.temperature_2m_min[0];
-            const rain = weather.precipitation_sum[0];
-
             $("#weather-result").empty().append(
                 $("<div>").addClass("weather-info").append(
                     $("<strong>").text("Zürich, CH"),
                     $("<div>").text(
-                        "Heute: Tmax " + max +
-                        " °C, Tmin " + min + " °C"
+                        "Tmax: " +
+                        daily.temperature_2m_max[0] + " °C"
+                    ),
+                    $("<div>").text(
+                        "Tmin: " +
+                        daily.temperature_2m_min[0] + " °C"
                     ),
                     $("<div>").text(
                         "Niederschlag: " +
-                        Number(rain).toFixed(1) + " mm"
+                        daily.precipitation_sum[0] + " mm"
                     )
                 )
             );
 
         })
         .fail(function () {
-
             $("#weather-result").text(
                 "Wetterdaten konnten nicht geladen werden."
             );
-
         });
 
     });
 
 
-    // ==========================================
+    // ========================================
     // 4. STROM-TANKSTELLEN
-    // ==========================================
+    // ========================================
+
+    // Offizieller GeoJSON-Datensatz des BFE
+    // Ladestationen sind nach Standorten gruppiert.
 
     const CHARGING_URL =
         "https://data.geo.admin.ch/" +
         "ch.bfe.ladestellen-elektromobilitaet/" +
-        "data/ch.bfe.ladestellen-elektromobilitaet.json";
+        "data/ch.bfe.ladestellen-elektromobilitaet_de.json";
 
 
-    // Entfernung zwischen zwei Koordinaten
-    // Berechnung mit der Haversine-Formel
+    // Entfernung zwischen zwei Orten berechnen
 
     function distanceKm(lat1, lon1, lat2, lon2) {
 
@@ -211,182 +205,217 @@ $(document).ready(function () {
             Math.cos(lat2 * rad) *
             Math.sin(dLon / 2) ** 2;
 
-        return 6371 * 2 *
-            Math.atan2(
-                Math.sqrt(a),
-                Math.sqrt(1 - a)
-            );
+        return 6371 * 2 * Math.atan2(
+            Math.sqrt(a),
+            Math.sqrt(1 - a)
+        );
     }
 
 
-    // Daten aus der JSON-Datei vereinheitlichen
+    // Text aus verschiedenen Datenfeldern lesen
 
-    function normalizeStations(raw) {
+    function getText(value) {
 
-        let entries = [];
+        if (typeof value === "string") {
+            return value;
+        }
 
-        if (Array.isArray(raw)) {
-            entries = raw;
-        } else if (Array.isArray(raw.features)) {
-            entries = raw.features;
-        } else if (Array.isArray(raw.data)) {
-            entries = raw.data;
-        } else if (Array.isArray(raw.EVSEData)) {
-            entries = raw.EVSEData;
+        if (typeof value === "number") {
+            return String(value);
+        }
+
+        if (Array.isArray(value)) {
+            return value.map(getText)
+                .filter(Boolean)
+                .join(", ");
+        }
+
+        if (value && typeof value === "object") {
+            return getText(
+                value.de ||
+                value.value ||
+                value.text ||
+                value.name ||
+                ""
+            );
+        }
+
+        return "";
+    }
+
+
+    // GeoJSON-Daten in eine Liste umwandeln
+
+    function normalizeStations(data) {
+
+        if (!Array.isArray(data.features)) {
+            throw new Error(
+                "Unerwartetes GeoJSON-Datenformat."
+            );
         }
 
         const stations = [];
+        const seen = new Set();
 
-        entries.forEach(function (item, index) {
+        data.features.forEach(function (feature) {
 
-            const groups = item.EVSEDataRecord
-                ? [].concat(item.EVSEDataRecord)
-                : [item];
+            const geometry = feature.geometry;
+            const p = feature.properties || {};
 
-            groups.forEach(function (record) {
+            if (!geometry ||
+                geometry.type !== "Point" ||
+                !Array.isArray(geometry.coordinates)) {
+                return;
+            }
 
-                const p = record.properties || record;
-                const address = p.AddressInfo || {};
-                const geometry = record.geometry;
+            // GeoJSON: longitude zuerst, latitude danach
+            const lon = Number(geometry.coordinates[0]);
+            const lat = Number(geometry.coordinates[1]);
 
-                let lat;
-                let lon;
+            if (!Number.isFinite(lat) ||
+                !Number.isFinite(lon)) {
+                return;
+            }
 
-                if (geometry &&
-                    geometry.type === "Point" &&
-                    Array.isArray(geometry.coordinates)) {
+            // Nur Standorte in der Schweiz
+            if (lat < 45 || lat > 48 ||
+                lon < 5 || lon > 11) {
+                return;
+            }
 
-                    lon = Number(geometry.coordinates[0]);
-                    lat = Number(geometry.coordinates[1]);
+            // Gleiche Koordinaten nicht mehrfach anzeigen
+            const key = lat.toFixed(6) + "," +
+                        lon.toFixed(6);
 
-                } else {
+            if (seen.has(key)) {
+                return;
+            }
 
-                    const position =
-                        p.GeoCoordinates ||
-                        p.geoCoordinates ||
-                        {};
+            seen.add(key);
 
-                    lat = Number(
-                        position.Google?.split(",")[0] ??
-                        position.lat ??
-                        p.latitude ??
-                        p.Latitude ??
-                        p.lat
-                    );
+            const name = getText(
+                p.name ||
+                p.Name ||
+                p.operatorName ||
+                p.OperatorName ||
+                p.operator ||
+                p.title ||
+                p.AddressInfo?.Title
+            ) || "Ladestation";
 
-                    lon = Number(
-                        position.Google?.split(",")[1] ??
-                        position.lon ??
-                        p.longitude ??
-                        p.Longitude ??
-                        p.lon
-                    );
-                }
+            const address = getText(
+                p.address ||
+                p.Address ||
+                p.street ||
+                p.Street ||
+                p.AddressInfo?.Title
+            );
 
-                if (!Number.isFinite(lat) ||
-                    !Number.isFinite(lon) ||
-                    Math.abs(lat) > 90 ||
-                    Math.abs(lon) > 180) {
-                    return;
-                }
-
-                stations.push({
-                    lat: lat,
-                    lon: lon,
-                    name: String(
-                        p.name ||
-                        p.Name ||
-                        p.stationName ||
-                        p.OperatorName ||
-                        p.ChargingStationNames?.[0]?.value ||
-                        "Ladestation " + (index + 1)
-                    ),
-                    address: String(
-                        address.Title ||
-                        p.address ||
-                        p.Address ||
-                        p.Street ||
-                        ""
-                    )
-                });
-
+            stations.push({
+                lat: lat,
+                lon: lon,
+                name: name,
+                address: address
             });
-
         });
 
         return stations;
     }
 
 
-    // JSON-Daten laden
+    // Stationsdaten einmalig laden
 
     function loadStations() {
 
-        if (chargingStations !== null) {
+        if (stationsCache !== null) {
             return $.Deferred()
-                .resolve(chargingStations)
+                .resolve(stationsCache)
                 .promise();
         }
 
-        return $.getJSON(CHARGING_URL)
+        if (stationsRequest !== null) {
+            return stationsRequest;
+        }
+
+        stationsRequest = $.getJSON(CHARGING_URL)
             .then(function (data) {
 
-                chargingStations = normalizeStations(data);
+                const stations = normalizeStations(data);
 
-                if (chargingStations.length === 0) {
+                if (stations.length === 0) {
                     throw new Error(
-                        "Keine gültigen Koordinaten gefunden."
+                        "Keine gültigen Stationen gefunden."
                     );
                 }
 
-                return chargingStations;
+                stationsCache = stations;
+
+                console.log(
+                    "Ladestationen geladen:",
+                    stations.length
+                );
+
+                return stations;
             });
+
+        stationsRequest.always(function () {
+            stationsRequest = null;
+        });
+
+        return stationsRequest;
     }
 
 
-    // Fünf nächstgelegene Stationen anzeigen
+    // Die 5 nächsten Stationen anzeigen
 
     function showNearest(lat, lon, locationName) {
 
         $("#charging-result").text(
-            "Ladestationen werden geladen..."
+            "Ladestationen werden gesucht..."
         );
 
         loadStations()
         .done(function (stations) {
 
-            const closest = stations.map(function (station) {
+            const closest = stations
+                .map(function (station) {
 
-                return {
-                    ...station,
-                    distance: distanceKm(
-                        lat,
-                        lon,
-                        station.lat,
-                        station.lon
-                    )
-                };
+                    return {
+                        ...station,
+                        distance: distanceKm(
+                            lat,
+                            lon,
+                            station.lat,
+                            station.lon
+                        )
+                    };
 
-            })
-            .sort(function (a, b) {
-                return a.distance - b.distance;
-            })
-            .slice(0, 5);
+                })
+                .sort(function (a, b) {
+                    return a.distance - b.distance;
+                })
+                .slice(0, 5);
 
-            const list = $("<ol>").addClass("station-list");
+            if (closest.length === 0) {
+                $("#charging-result").text(
+                    "Keine Ladestationen gefunden."
+                );
+                return;
+            }
+
+            const list = $("<ol>")
+                .addClass("station-list");
 
             closest.forEach(function (station) {
+
+                const item = $("<li>");
 
                 const button = $("<button>")
                     .attr("type", "button")
                     .addClass("station-link")
-                    .text(
-                        station.name +
-                        " – " +
-                        station.distance.toFixed(2) +
-                        " km"
-                    );
+                    .text(station.name);
 
+                // Klick auf Station öffnet die Karte
                 button.click(function () {
 
                     showMap(
@@ -394,45 +423,58 @@ $(document).ready(function () {
                         station.lon,
                         station.name
                     );
-
                 });
 
-                const item = $("<li>").append(button);
+                item.append(button);
 
                 if (station.address) {
                     item.append(
                         $("<div>")
-                            .addClass("small text-muted")
+                            .addClass("station-details")
                             .text(station.address)
                     );
                 }
 
+                item.append(
+                    $("<div>")
+                        .addClass("station-details")
+                        .text(
+                            station.distance.toFixed(2) +
+                            " km entfernt (Luftlinie)"
+                        )
+                );
+
                 list.append(item);
             });
 
-            $("#charging-result")
-                .empty()
-                .append(
-                    $("<strong>").text(
+            // Platzhalter vollständig ersetzen
+            $("#charging-result").empty().append(
+                $("<strong>")
+                    .addClass("station-heading")
+                    .text(
                         "5 nächste Ladestationen zu " +
                         locationName
                     ),
-                    list
-                );
+                list
+            );
 
         })
-        .fail(function () {
+        .fail(function (error) {
+
+            console.error(
+                "Fehler beim Laden der Ladestationen:",
+                error
+            );
 
             $("#charging-result").text(
                 "Ladestationen konnten nicht geladen " +
                 "oder verarbeitet werden."
             );
-
         });
     }
 
 
-    // Button: Stationen bei Winterthur
+    // Standard: Winterthur
 
     $("#charging-button").click(function () {
 
@@ -445,9 +487,9 @@ $(document).ready(function () {
     });
 
 
-    // ==========================================
-    // ZUSATZAUFGABE: ORT UND PLZ SUCHEN
-    // ==========================================
+    // ========================================
+    // 5. PLZ- UND ORTSSUCHE
+    // ========================================
 
     function searchLocation(query) {
 
@@ -456,8 +498,8 @@ $(document).ready(function () {
             {
                 searchText: query,
                 type: "locations",
-                limit: 10,
-                origins: "zipcode,gg25"
+                origins: "zipcode,gg25",
+                limit: 20
             }
         )
         .then(function (data) {
@@ -466,12 +508,12 @@ $(document).ready(function () {
 
             const match = results.find(function (result) {
 
-                const attrs = result.attrs || {};
+                const a = result.attrs || {};
 
-                return Number.isFinite(Number(attrs.lat)) &&
-                       Number.isFinite(Number(attrs.lon)) &&
-                       attrs.lat != null &&
-                       attrs.lon != null;
+                return a.lat != null &&
+                       a.lon != null &&
+                       Number.isFinite(Number(a.lat)) &&
+                       Number.isFinite(Number(a.lon));
             });
 
             if (!match) {
@@ -482,16 +524,17 @@ $(document).ready(function () {
                 lat: Number(match.attrs.lat),
                 lon: Number(match.attrs.lon)
             };
-
         });
     }
 
 
-    // Ladestationen anhand PLZ suchen
+    // PLZ suchen
 
     $("#postcode-button").click(function () {
 
-        const postcode = $("#postcode-input").val().trim();
+        const postcode = $("#postcode-input")
+            .val()
+            .trim();
 
         if (!/^\d{4}$/.test(postcode)) {
 
@@ -501,7 +544,10 @@ $(document).ready(function () {
             return;
         }
 
-        $("#charging-result").text("PLZ wird gesucht...");
+        $("#charging-result").text(
+            "Suche Ladestationen bei PLZ " +
+            postcode + "..."
+        );
 
         searchLocation(postcode)
         .done(function (location) {
@@ -516,35 +562,39 @@ $(document).ready(function () {
         .fail(function () {
 
             $("#charging-result").text(
-                "PLZ konnte nicht gefunden werden."
+                "Postleitzahl konnte nicht gefunden werden."
             );
-
         });
+    });
+
+
+    // Enter-Taste startet PLZ-Suche
+
+    $("#postcode-input").on("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            $("#postcode-button").click();
+        }
 
     });
 
 
-    // ==========================================
-    // 5. LEAFLET KARTE
-    // ==========================================
+    // ========================================
+    // 6. LEAFLET-KARTE
+    // ========================================
 
     function showMap(lat, lon, label) {
 
-        // Platzhalter ausblenden
         $("#map-result").addClass("d-none");
-
-        // Kartencontainer einblenden
         $("#map").removeClass("d-none");
 
         if (map === null) {
 
-            // Karte erstmals erstellen
             map = L.map("map").setView(
                 [lat, lon],
                 13
             );
 
-            // Schweizer Kartenmaterial
             L.tileLayer(
                 "https://wmts.geo.admin.ch/1.0.0/" +
                 "ch.swisstopo.pixelkarte-farbe/" +
@@ -557,27 +607,22 @@ $(document).ready(function () {
 
         } else {
 
-            // Bestehende Karte neu zentrieren
             map.setView([lat, lon], 15);
         }
 
-        // Alten Marker entfernen
         if (mapMarker !== null) {
             map.removeLayer(mapMarker);
         }
 
-        // Neuen Marker setzen
         mapMarker = L.marker([lat, lon])
             .addTo(map)
             .bindPopup(label)
             .openPopup();
 
-        // Kartengrösse aktualisieren
         setTimeout(function () {
             map.invalidateSize();
-        }, 100);
+        }, 150);
 
-        // Zur Karte scrollen
         document.getElementById("map").scrollIntoView({
             behavior: "smooth",
             block: "center"
@@ -585,7 +630,7 @@ $(document).ready(function () {
     }
 
 
-    // Button: Karte von Zürich
+    // Karte auf Zürich zentrieren
 
     $("#map-button").click(function () {
 
@@ -598,7 +643,7 @@ $(document).ready(function () {
     });
 
 
-    // Zusatzaufgabe: Karte nach Ort zentrieren
+    // Karte nach Ort suchen
 
     $("#place-button").click(function () {
 
@@ -622,8 +667,17 @@ $(document).ready(function () {
         .fail(function () {
 
             alert("Ort konnte nicht gefunden werden.");
-
         });
+    });
+
+
+    // Enter-Taste startet Ortssuche
+
+    $("#place-input").on("keydown", function (event) {
+
+        if (event.key === "Enter") {
+            $("#place-button").click();
+        }
 
     });
 
