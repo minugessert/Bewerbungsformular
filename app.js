@@ -683,6 +683,37 @@ $(document).ready(function () {
     });
 
 
+// ========================================
+// API 8: Zufälliger Witz
+// ========================================
+
+$("#joke-button").on("click", function () {
+
+    $("#joke-result").text("Witz wird geladen...");
+
+    $.getJSON(
+        "https://official-joke-api.appspot.com/random_joke"
+    )
+        .done(function (data) {
+
+            const ausgabe = $("#joke-result").empty();
+
+            ausgabe.append(
+                $("<p>").text(data.setup)
+            );
+
+            ausgabe.append(
+                $("<strong>").text(data.punchline)
+            );
+
+        })
+        .fail(function () {
+            $("#joke-result").text(
+                "Fehler beim Laden des Witzes."
+            );
+        });
+
+});
     // Enter-Taste startet Ortssuche
 
     $("#place-input").on("keydown", function (event) {
