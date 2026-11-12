@@ -704,3 +704,43 @@ a {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Favoriten-Icon in der Navigation */
+
+.nav-favorites {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--surface-soft);
+    color: var(--text);
+
+    font-size: 28px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.nav-favorites:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Weniger Abstand am Seitenanfang */
+
+main.container {
+    padding-top: 25px !important;
+}
+
+/* Favoriten beim Scrollen nicht
+   hinter der Navigation verstecken */
+
+#favorites {
+    scroll-margin-top: 95px;
+}

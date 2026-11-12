@@ -521,66 +521,130 @@ $(document).ready(function () {
     });
 
 
-    // =====================================
-    // 5. WITZE
-    // =====================================
 
-    $("#joke-button").click(function () {
+// =====================================
+// 5. JOKE GENERATOR
+// =====================================
 
-        countAction();
-        currentJoke = "";
+$("#joke-button").click(function () {
 
-        $("#joke-result").text("Witz wird geladen...");
+    countAction();
+    currentJoke = "";
 
-        $.getJSON(
-            "https://official-joke-api.appspot.com/random_joke"
-        )
+    $("#joke-result").text("Witz wird geladen...");
+
+    // Witz auf der Website anzeigen
+    function displayJoke(setup, punchline) {
+
+        currentJoke = setup + "\n" + punchline;
+
+        $("#joke-result").empty().append(
+            $("<div>").addClass("joke-text").append(
+                $("<strong>").text(setup),
+                $("<p>")
+                    .addClass("mt-3 mb-0")
+                    .text(punchline)
+            )
+        );
+    }
+
+    // Alternative API verwenden
+    function loadAlternativeJoke() {
+
+        $.ajax({
+            url: "https://v2.jokeapi.dev/joke/Any",
+            method: "GET",
+            dataType: "json",
+            data: {
+                safe_mode: "",
+                type: "twopart",
+                lang: "en"
+            },
+            timeout: 10000
+        })
         .done(function (data) {
 
-            if (!data.setup || !data.punchline) {
-                $("#joke-result").text("Kein Witz gefunden.");
-                return;
+            if (data.setup && data.delivery) {
+
+                displayJoke(
+                    data.setup,
+                    data.delivery
+                );
+
+            } else {
+
+                showLocalJoke();
             }
-
-            currentJoke =
-                data.setup + "\n" + data.punchline;
-
-            $("#joke-result").empty().append(
-                $("<div>").addClass("joke-text").append(
-                    $("<strong>").text(data.setup),
-                    $("<p>").addClass("mt-3 mb-0")
-                        .text(data.punchline)
-                )
-            );
         })
         .fail(function () {
-            $("#joke-result").text(
-                "Witz konnte nicht geladen werden."
-            );
+
+            showLocalJoke();
         });
+    }
+
+    // Lokale Witze als Absicherung
+    function showLocalJoke() {
+
+        const jokes = [
+            {
+                setup: "Warum können Geister so schlecht lügen?",
+                punchline: "Weil man durch sie hindurchsieht!"
+            },
+            {
+                setup: "Was macht ein Informatiker im Garten?",
+                punchline: "Er pflanzt einen USB-Stick!"
+            },
+            {
+                setup: "Warum war der Computer beim Arzt?",
+                punchline: "Weil er einen Virus hatte!"
+            },
+            {
+                setup: "Was sagt ein grosser Stift zum kleinen Stift?",
+                punchline: "Wachs mal, Stift!"
+            },
+            {
+                setup: "Warum nehmen Skelette nie an einem Streit teil?",
+                punchline: "Weil sie keinen Mumm haben!"
+            }
+        ];
+
+        const random = jokes[
+            Math.floor(Math.random() * jokes.length)
+        ];
+
+        displayJoke(
+            random.setup,
+            random.punchline
+        );
+    }
+
+    // Haupt-API
+    $.ajax({
+        url: "https://official-joke-api.appspot.com/random_joke",
+        method: "GET",
+        dataType: "json",
+        timeout: 10000
+    })
+    .done(function (data) {
+
+        if (data.setup && data.punchline) {
+
+            displayJoke(
+                data.setup,
+                data.punchline
+            );
+
+        } else {
+
+            loadAlternativeJoke();
+        }
+    })
+    .fail(function () {
+
+        loadAlternativeJoke();
     });
 
-    $("#joke-copy").click(function () {
-
-        if (!currentJoke) {
-            alert("Lade zuerst einen Witz.");
-            return;
-        }
-
-        if (!navigator.clipboard) {
-            alert("Kopieren wird in diesem Browser nicht unterstützt.");
-            return;
-        }
-
-        navigator.clipboard.writeText(currentJoke)
-            .then(function () {
-                alert("Witz kopiert!");
-            })
-            .catch(function () {
-                alert("Kopieren nicht möglich.");
-            });
-    });
-
+});
 
     // =====================================
     // 6. AKTIVITÄTEN
