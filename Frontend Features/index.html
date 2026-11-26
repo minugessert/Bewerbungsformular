@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pulse – API Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar dashboard-nav sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <span class="brand-icon">✦</span> Pulse<span class="brand-dot">.</span>
+        </a>
+
+        
+<div class="d-flex align-items-center gap-3">
+
+    <span class="nav-status d-none d-sm-inline">
+        <span class="status-dot"></span> API Dashboard
+    </span>
+
+    <!-- Favoriten -->
+    <a href="#favorites"
+       class="nav-favorites"
+       title="Meine Favoriten"
+       aria-label="Zu meinen Favoriten">
+        ♡
+    </a>
+
+    <!-- Dark Mode -->
+    <button id="theme-button"
+            class="theme-button"
+            aria-label="Dark Mode umschalten">
+        🌙
+    </button>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4 py-md-5">
+
+    <!-- Statistiken -->
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">API-Funktionen</div>
+                <div class="stat-value">8</div>
+                <div class="stat-sub">Zum Entdecken</div>
+            </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Deine Aktionen</div>
+                <div id="action-count" class="stat-value">0</div>
+                <div class="stat-sub">Seit deinem Start</div>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="stat-card">
+                <div class="stat-label">Gespeicherte Favoriten</div>
+                <div id="favorite-count" class="stat-value">0</div>
+                <div class="stat-sub">Bilder und Witze</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <section id="features">
+        <div class="section-heading">
+            <div>
+                <div class="section-eyebrow">EXPLORE</div>
+                <h2>Dein Dashboard</h2>
+            </div>
+            <span class="section-tag">8 Funktionen</span>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Katze -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon pink">🐱</div>
+                        <span class="card-category">ENTERTAINMENT</span>
+                    </div>
+
+                    <h3>Cat Gallery</h3>
+                    <p class="card-description">
+                        Entdecke zufällige Katzenbilder.
+                    </p>
+
+                    <div id="cat-result" class="result-box">
+                        🐾 Dein Katzenbild wartet auf dich.
+                    </div>
+
+                    <div class="card-actions">
+                        <button id="cat-button" class="feature-button">
+                            Neues Bild ↗
+                        </button>
+                        <button id="cat-save" class="icon-button"
+                                title="Als Favorit speichern">
+                            ♡
+                        </button>
+                    </div>
+                <form action="https://www.google.com/search"
+                    method="GET"
+                    target="_blank">
+
+                    <input type="hidden" name="q" value="Katzen">
+                    <input type="hidden" name="tbm" value="isch">
+
+                    <button type="submit" class="btn btn-primary mt-3">
+                        Mehr Katzenbilder entdecken
+                    </button>
+
+                </form>
+                </article>
+            </div>
+
+            <!-- Bitcoin -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon orange">₿</div>
+                        <span class="card-category">FINANCE</span>
+                    </div>
+
+                    <h3>Bitcoin Tracker</h3>
+                    <p class="card-description">
+                        Aktuelle Preise und Kursentwicklung.
+                    </p>
+
+                    <div id="bitcoin-result" class="result-box">
+                        📈 Live-Preise abrufen.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="bitcoin-chart"></canvas>
+                    </div>
+
+                    <button id="bitcoin-button" class="feature-button">
+                        Kurs aktualisieren ↗
+                    </button>
+                </article>
+            </div>
+
+            <!-- Wetter -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon blue">☀️</div>
+                        <span class="card-category">WEATHER</span>
+                    </div>
+
+                    <h3>Weather Forecast</h3>
+                    <p class="card-description">
+                        Wetter und 5-Tage-Prognose für Zürich.
+                    </p>
+
+                    <div id="weather-result" class="result-box">
+                        🌤️ Wetterdaten laden.
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="weather-chart"></canvas>
+                    </div>
+
+                    <button id="weather-button" class="feature-button">
+                        Wetter anzeigen ↗
+                    </button>
+                </article>
+            </div>
+
+            <!-- Ladestationen -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon green">⚡</div>
+                        <span class="card-category">MOBILITY</span>
+                    </div>
+
+                    <h3>Charging Finder</h3>
+                    <p class="card-description">
+                        Finde die fünf nächsten Ladestationen.
+                    </p>
+
+                    <div id="charging-result" class="result-box">
+                        📍 Gib eine Schweizer PLZ ein.
+                    </div>
+
+                    <div class="input-group mb-2">
+                        <input id="postcode-input"
+                               class="form-control"
+                               placeholder="PLZ, z. B. 8400"
+                               maxlength="4"
+                               inputmode="numeric">
+
+                        <button id="postcode-button"
+                                class="input-action">
+                            Suchen
+                        </button>
+                    </div>
+
+                    <button id="charging-button" class="feature-button">
+                        Bei Winterthur suchen ↗
+                    </button>
+                </article>
+            </div>
+
+            <!-- Witze -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon purple">😂</div>
+                        <span class="card-category">FUN</span>
+                    </div>
+
+                    <h3>Joke Generator</h3>
+                    <p class="card-description">
+                        Ein zufälliger Witz für zwischendurch.
+                    </p>
+
+                    <div id="joke-result" class="result-box">
+                        😄 Bereit für einen Witz?
+                    </div>
+
+                    <div class="card-actions">
+                        <button id="joke-button" class="feature-button">
+                            Witz generieren ↗
+                        </button>
+                        <button id="joke-copy" class="icon-button"
+                                title="Witz kopieren">
+                            ⧉
+                        </button>
+                        <button id="joke-save" class="icon-button"
+                                title="Witz speichern">
+                            ♡
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Hundebilder -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon yellow">🐶</div>
+                        <span class="card-category">ENTERTAINMENT</span>
+                    </div>
+
+                    <h3>Dog Gallery</h3>
+                    <p class="card-description">
+                        Entdecke zufällige Hundebilder.
+                    </p>
+
+                    <div id="dog-result" class="result-box">
+                        🐕 Dein Hundebild wartet auf dich.
+                    </div>
+
+                    <div class="card-actions">
+                        <button id="dog-button" class="feature-button">
+                            Neues Bild ↗
+                        </button>
+                        <button id="dog-save" class="icon-button"
+                                title="Bild speichern">
+                            ♡
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Aktivitäten -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon teal">🎲</div>
+                        <span class="card-category">LIFESTYLE</span>
+                    </div>
+
+                    <h3>Activity Roulette</h3>
+                    <p class="card-description">
+                        Keine Idee? Lass den Zufall entscheiden.
+                    </p>
+
+                    <div id="activity-result" class="result-box">
+                        🎯 Finde deine nächste Aktivität.
+                    </div>
+
+                    <select id="activity-category" class="form-select mb-2">
+                        <option value="all">Alle Kategorien</option>
+                        <option value="indoor">Indoor</option>
+                        <option value="outdoor">Outdoor</option>
+                        <option value="creative">Kreativ</option>
+                    </select>
+
+                    <button id="activity-button" class="feature-button">
+                        Zufällige Aktivität ↗
+                    </button>
+                </article>
+            </div>
+
+            <!-- Wissensfakten -->
+            <div class="col-md-6">
+                <article class="feature-card">
+                    <div class="card-top">
+                        <div class="feature-icon violet">🧠</div>
+                        <span class="card-category">KNOWLEDGE</span>
+                    </div>
+
+                    <h3>Number Facts</h3>
+                    <p class="card-description">
+                        Entdecke überraschende Fakten über Zahlen.
+                    </p>
+
+                    <div id="fact-result" class="result-box">
+                        🔢 Jede Zahl hat eine Geschichte.
+                    </div>
+
+                    <input id="fact-number"
+                           class="form-control mb-2"
+                           type="number"
+                           placeholder="Zahl eingeben (optional)">
+
+                    <button id="fact-button" class="feature-button">
+                        Fun Fact anzeigen ↗
+                    </button>
+                </article>
+            </div>
+
+            <!-- Karte -->
+            <div class="col-12">
+                <article class="feature-card map-card">
+                    <div class="card-top">
+                        <div class="feature-icon blue">🗺️</div>
+                        <span class="card-category">EXPLORE</span>
+                    </div>
+
+                    <h3>Interactive Map</h3>
+                    <p class="card-description">
+                        Entdecke Orte in der Schweiz oder zeige
+                        Ladestationen auf der Karte an.
+                    </p>
+
+                    <div id="map-result" class="map-placeholder">
+                        📍 Deine interaktive Karte erscheint hier.
+                    </div>
+
+                    <div id="map" class="map-container d-none"></div>
+
+                    <div class="map-controls">
+                        <input id="place-input"
+                               class="form-control"
+                               placeholder="Ort suchen, z. B. Bern">
+
+                        <button id="place-button" class="feature-button">
+                            Ort suchen
+                        </button>
+
+                        <button id="map-button" class="secondary-button">
+                            Zürich anzeigen
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Favoriten -->
+    <section id="favorites" class="favorites-section">
+        <div class="section-heading">
+            <div>
+                <div class="section-eyebrow">SAVED</div>
+                <h2>Deine Favoriten ♡</h2>
+            </div>
+            <button id="clear-favorites" class="text-button">
+                Alle löschen
+            </button>
+        </div>
+
+        <div id="favorites-list" class="favorites-grid">
+            <div class="empty-favorites">
+                Noch keine Favoriten gespeichert.
+            </div>
+        </div>
+    </section>
+
+    <footer class="dashboard-footer">
+        <span>✦ Pulse API Dashboard</span>
+        <span>Made with HTML, CSS, JavaScript & APIs</span>
+    </footer>
+
+</main>
+
+<!-- JavaScript-Bibliotheken -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="app.js"></script>
+
+</body>
+</html>
