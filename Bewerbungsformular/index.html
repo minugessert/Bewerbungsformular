@@ -29,22 +29,157 @@
 
             <h3>Persönliche Angaben</h3>
 
-            <!-- Persönliche Angaben einfügen -->
+                        <div class="mb-3">
+                <label for="geschlecht" class="form-label">Geschlecht</label>
+                <select class="form-select" id="geschlecht" name="geschlecht" required>
+                    <option value="" selected disabled>Bitte auswählen</option>
+                    <option value="weiblich">Weiblich</option>
+                    <option value="maennlich">Männlich</option>
+                    <option value="divers">Divers</option>
+                    <option value="keine-angabe">Keine Angabe</option>
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="vorname" class="form-label">Vorname</label>
+                    <input type="text" class="form-control" id="vorname"
+                        name="vorname" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="nachname" class="form-label">Nachname</label>
+                    <input type="text" class="form-control" id="nachname"
+                        name="nachname" required>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label for="geburtsdatum" class="form-label">Geburtsdatum</label>
+                <input type="date" class="form-control" id="geburtsdatum"
+                    name="geburtsdatum" required>
+            </div>
 
 
             <h3>Adresse und Kontakt</h3>
 
-            <!-- Kontaktdaten einfügen -->
+                        <div class="mb-3">
+                <label for="strasse" class="form-label">Strasse und Nr.</label>
+                <input type="text" class="form-control" id="strasse"
+                    name="strasse" placeholder="Musterstrasse 12" required>
+            </div>
+
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label for="plz" class="form-label">PLZ</label>
+                    <input type="text" class="form-control" id="plz"
+                        name="plz" placeholder="8000"
+                        inputmode="numeric" pattern="[0-9]{4}"
+                        maxlength="4" required>
+                </div>
+
+                <div class="col-md-9 mb-3">
+                    <label for="ort" class="form-label">Ort</label>
+                    <input type="text" class="form-control" id="ort"
+                        name="ort" placeholder="Zürich" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">E-Mail</label>
+                    <input type="email" class="form-control" id="email"
+                        name="email" placeholder="name@beispiel.ch" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="handy" class="form-label">Handynummer</label>
+                    <input type="tel" class="form-control" id="handy"
+                        name="handy" placeholder="+41 79 123 45 67"
+                        pattern="\+?[0-9 ]{9,20}" required>
+                </div>
+            </div>
+
+            <fieldset class="mb-3">
+                <legend class="form-label fs-6">
+                    Bevorzugte Art der Kontaktaufnahme
+                </legend>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input"
+                        id="kontaktEmail" name="kontakt"
+                        value="email" required>
+                    <label class="form-check-label" for="kontaktEmail">
+                        E-Mail
+                    </label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input type="radio" class="form-check-input"
+                        id="kontaktTelefon" name="kontakt"
+                        value="telefon">
+                    <label class="form-check-label" for="kontaktTelefon">
+                        Telefon
+                    </label>
+                </div>
+            </fieldset>
 
 
             <h3>Bewerbungsunterlagen</h3>
 
-            <!-- Bewerbungsunterlagen einfügen -->
+                        <div class="mb-3">
+                <label for="motivation" class="form-label">
+                    Motivationsschreiben
+                </label>
+                <textarea class="form-control" id="motivation"
+                        name="motivation" rows="6"
+                        minlength="50" maxlength="3000"
+                        placeholder="Warum möchtest du bei uns ein Praktikum machen?"
+                        required></textarea>
+                <div class="form-text">
+                    Mindestens 50 Zeichen.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="lebenslauf" class="form-label">
+                    Lebenslauf (PDF)
+                </label>
+                <input type="file" class="form-control" id="lebenslauf"
+                    name="lebenslauf" accept=".pdf,application/pdf" required>
+                <div class="form-text">
+                    Bitte lade deinen Lebenslauf als PDF hoch.
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="portfolio" class="form-label">
+                    Link zum Portfolio (optional)
+                </label>
+                <input type="url" class="form-control" id="portfolio"
+                    name="portfolio" placeholder="https://mein-portfolio.ch">
+            </div>
 
 
             <h3>Datenschutz</h3>
 
-            <!-- Datenschutz einfügen -->
+                        <p>
+                Bitte lies unsere
+                <a href="https://www.google.com/intl/de/policies/privacy/"
+                target="_blank" rel="noopener noreferrer">
+                    Datenschutzbestimmungen
+                </a>.
+            </p>
+
+            <div class="form-check mb-4">
+                <input type="checkbox" class="form-check-input"
+                    id="datenschutz" name="datenschutz"
+                    value="akzeptiert" required>
+
+                <label class="form-check-label" for="datenschutz">
+                    Ich akzeptiere die Datenschutzbestimmungen.
+                </label>
+            </div>
 
 
             <button type="submit" class="btn btn-primary">

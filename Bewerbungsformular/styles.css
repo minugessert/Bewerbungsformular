@@ -1,0 +1,138 @@
+/* Hintergrund und Schrift */
+body {
+    background: linear-gradient(135deg, #f3efff, #e8edf5);
+    font-family: Arial, sans-serif;
+    color: #303040;
+    min-height: 100vh;
+}
+
+/* Formular-Container */
+main.container {
+    max-width: 850px;
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Hauptüberschrift */
+h1 {
+    color: #60469b;
+    font-weight: bold;
+}
+
+/* Zwischenüberschriften */
+h3 {
+    color: #60469b;
+    font-size: 21px;
+    margin-top: 35px;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e4def0;
+}
+
+/* Beschriftungen */
+.form-label {
+    font-weight: 500;
+}
+
+/* Eingabefelder */
+.form-control,
+.form-select {
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid #d7d2e0;
+    transition: all 0.2s ease;
+}
+
+/* Hover-Effekt bei Eingabefeldern */
+.form-control:hover,
+.form-select:hover {
+    border-color: #927ac7;
+}
+
+/* Effekt beim Anklicken */
+.form-control:focus,
+.form-select:focus {
+    border-color: #7952b3;
+    box-shadow: 0 0 0 4px rgba(121, 82, 179, 0.12);
+}
+
+/* Checkboxen und Radio-Buttons */
+.form-check-input {
+    cursor: pointer;
+}
+
+.form-check-input:hover {
+    border-color: #7952b3;
+}
+
+.form-check-input:checked {
+    background-color: #7952b3;
+    border-color: #7952b3;
+}
+
+/* Links */
+a {
+    color: #7952b3;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #452873;
+    text-decoration: underline;
+}
+
+/* Absenden-Button */
+.btn-primary {
+    background-color: #7952b3;
+    border-color: #7952b3;
+    padding: 12px 24px;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+/* Button-Animation */
+.btn-primary:hover {
+    background-color: #60469b;
+    border-color: #60469b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(96, 70, 155, 0.25);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Anpassung für Handys */
+@media (max-width: 576px) {
+    main.container {
+        width: 95%;
+        padding: 20px;
+    }
+}
+/* Ungültige Eingaben */
+.form-control:user-invalid,
+.form-select:user-invalid,
+.form-check-input:user-invalid {
+    border-color: #dc3545;
+}
+
+/* Gültige Eingaben */
+.form-control:user-valid,
+.form-select:user-valid,
+.form-check-input:user-valid {
+    border-color: #198754;
+}
+
+/* Ungültige Eingaben im Fokus */
+.form-control:user-invalid:focus,
+.form-select:user-invalid:focus {
+    box-shadow: 0 0 0 4px rgba(220, 53, 69, 0.15);
+}
+
+/* Gültige Eingaben im Fokus */
+.form-control:user-valid:focus,
+.form-select:user-valid:focus {
+    box-shadow: 0 0 0 4px rgba(25, 135, 84, 0.15);
+}
