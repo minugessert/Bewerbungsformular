@@ -1,24 +1,25 @@
 
-/* =========================================
-   01 – FARBEN UND GRUNDEINSTELLUNGEN
-========================================= */
+/* ========================================
+   01 – FARBEN UND VARIABLEN
+======================================== */
 
 :root {
-    --primary: #7053b3;
-    --primary-dark: #594096;
-    --primary-light: #eee9fc;
+    --primary: #7952c7;
+    --primary-dark: #6040a5;
+    --primary-light: #f0eafa;
 
-    --header: #29233f;
+    --sidebar: #201735;
+    --sidebar-light: #392b54;
 
-    --background: #f3f1f8;
-    --surface: #ffffff;
-    --input-background: #faf9fc;
+    --background: #eeedf4;
+    --white: #ffffff;
+    --input-bg: #f8f7fb;
 
-    --text: #292637;
-    --muted: #858091;
+    --text: #241d32;
+    --muted: #716b7e;
     --border: #e0dce8;
 
-    --success: #24966b;
+    --success: #21966c;
     --error: #dc5265;
 }
 
@@ -26,154 +27,293 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Manrope", Arial, sans-serif;
+    color: var(--text);
+
     background:
         radial-gradient(
-            circle at top left,
-            #e6dff8,
-            transparent 40%
+            circle at 10% 10%,
+            #e0d5f5,
+            transparent 35%
         ),
         radial-gradient(
-            circle at bottom right,
-            #e2e7f5,
-            transparent 40%
+            circle at 90% 90%,
+            #dce2f3,
+            transparent 35%
         ),
         var(--background);
 
-    font-family: "Inter", Arial, sans-serif;
-    color: var(--text);
-    min-height: 100vh;
-    margin: 0;
-    padding: 15px;
+    padding: 40px 25px;
+}
+
+::selection {
+    background: #d9c7ff;
+    color: var(--sidebar);
 }
 
 
-/* =========================================
-   02 – FORMULAR-CONTAINER
-========================================= */
+/* ========================================
+   02 – HAUPTLAYOUT
+======================================== */
 
-main.container {
-    max-width: 880px;
-    padding: 0;
-    background: var(--surface);
-    border: 1px solid rgba(112, 83, 179, 0.08);
-    border-radius: 25px;
-    overflow: hidden;
+.application-layout {
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+
+    max-width: 1200px;
+    margin: 0 auto;
+
+    background: var(--white);
+    border: 1px solid rgba(121, 82, 199, 0.1);
+    border-radius: 26px;
 
     box-shadow:
-        0 25px 70px rgba(41, 35, 63, 0.09),
-        0 4px 12px rgba(41, 35, 63, 0.03);
+        0 30px 90px rgba(32, 23, 53, 0.12),
+        0 5px 15px rgba(32, 23, 53, 0.04);
 
-    animation: fade-in 0.6s ease;
-}
-
-form {
-    padding: 40px 48px;
+    animation: appear 0.6s ease;
 }
 
 
-/* =========================================
-   03 – HEADER
-========================================= */
+/* ========================================
+   03 – SEITENLEISTE
+======================================== */
 
-.form-header {
-    position: relative;
+.sidebar {
+    position: sticky;
+    top: 25px;
+    align-self: start;
+
+    min-height: 720px;
     overflow: hidden;
 
-    background: linear-gradient(
-        125deg,
-        #29233f,
-        #453461
-    );
+    background:
+        linear-gradient(
+            155deg,
+            #201735 10%,
+            #39274f 100%
+        );
 
-    padding: 45px 48px;
+    color: white;
+    border-radius: 25px;
+
+    margin: 10px;
+    padding: 35px 25px;
+}
+
+.sidebar-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+
+    color: white;
+    text-decoration: none;
+}
+
+.brand i {
+    font-size: 24px;
+    color: #c5aaff;
+}
+
+.brand span {
+    color: #bda2ff;
+}
+
+.brand:hover {
     color: white;
 }
 
-.header-brand {
-    position: relative;
-    z-index: 1;
+.sidebar-intro {
+    margin-top: 65px;
+    margin-bottom: 40px;
+}
 
+.eyebrow {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+.sidebar .eyebrow {
+    color: #c5b2ed;
+    font-size: 9px;
+    letter-spacing: 1.6px;
+}
+
+.sidebar-intro h2 {
+    font-size: 35px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+
+    margin: 20px 0;
+}
+
+.sidebar-intro h2 span {
+    color: #c5aaff;
+}
+
+.sidebar-intro p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #c4b8d6;
+}
+
+
+/* ========================================
+   04 – NAVIGATION
+======================================== */
+
+.section-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.section-navigation a {
     display: flex;
     align-items: center;
     gap: 10px;
 
+    padding: 11px 8px;
+
+    color: #d4c9e5;
+    text-decoration: none;
     font-size: 11px;
     font-weight: 600;
-    letter-spacing: 2px;
-    color: #c9b9f3;
 
-    margin-bottom: 25px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
 }
 
-.header-brand i {
-    font-size: 22px;
-}
-
-.form-header h1 {
-    position: relative;
-    z-index: 1;
-
-    font-size: clamp(26px, 5vw, 38px);
-    font-weight: 800;
-    letter-spacing: -1.2px;
+.section-navigation a:hover,
+.section-navigation a:focus-visible {
+    background: rgba(255, 255, 255, 0.09);
     color: white;
-
-    margin-bottom: 12px;
+    transform: translateX(3px);
 }
 
-.form-header p {
-    position: relative;
-    z-index: 1;
+.step-number {
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
 
-    color: #d8cfe8;
-    font-size: 14px;
-    line-height: 1.7;
-    margin: 0;
-}
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-/* Dekorative Kreise im Header */
-
-.header-decoration {
-    position: absolute;
-    width: 280px;
-    height: 280px;
-
-    right: -65px;
-    top: -100px;
-
-    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.12);
 
-    box-shadow:
-        0 0 0 35px rgba(255, 255, 255, 0.025),
-        0 0 0 70px rgba(255, 255, 255, 0.025);
+    font-size: 10px;
+    color: #d6c3ff;
+}
 
+.section-navigation a:hover .step-number {
+    background: #a88ae7;
+    color: #201735;
+}
+
+.section-navigation a > i {
+    margin-left: auto;
+    font-size: 10px;
+    opacity: 0.6;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 70px;
+
+    color: #b7a8cc;
+    font-size: 11px;
+}
+
+.sidebar-footer i {
+    margin-right: 6px;
+}
+
+
+/* ========================================
+   05 – DEKORATIVE KREISE
+======================================== */
+
+.decoration {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(198, 170, 255, 0.17);
     pointer-events: none;
 }
 
+.decoration-one {
+    width: 250px;
+    height: 250px;
+    right: -100px;
+    bottom: -90px;
+}
 
-/* =========================================
-   04 – FORMULARABSCHNITTE
-========================================= */
+.decoration-two {
+    width: 320px;
+    height: 320px;
+    right: -135px;
+    bottom: -125px;
+}
 
-.form-section {
-    padding-bottom: 28px;
-    margin-bottom: 32px;
+.decoration-three {
+    width: 390px;
+    height: 390px;
+    right: -170px;
+    bottom: -160px;
+}
+
+
+/* ========================================
+   06 – FORMULAR UND HEADER
+======================================== */
+
+.form-content {
+    min-width: 0;
+    padding: 45px 55px;
+}
+
+.page-header {
+    padding-bottom: 30px;
+    margin-bottom: 35px;
     border-bottom: 1px solid var(--border);
 }
 
-.section-header {
+.header-top {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-bottom: 28px;
+    justify-content: space-between;
+    margin-bottom: 18px;
 }
 
-.section-icon {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
+.header-icon {
+    width: 38px;
+    height: 38px;
 
     display: flex;
     align-items: center;
@@ -181,53 +321,123 @@ form {
 
     background: var(--primary-light);
     color: var(--primary);
+    border-radius: 50%;
+}
 
-    border-radius: 14px;
+.page-header h1 {
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 800;
+    letter-spacing: -1.8px;
+    overflow-wrap: anywhere;
+
+    margin-bottom: 12px;
+}
+
+.page-header h1 span {
+    color: var(--primary);
+}
+
+.page-header p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.required-note {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+.required-note span {
+    color: var(--primary);
+    font-weight: 800;
+}
+
+
+/* ========================================
+   07 – FORMULARABSCHNITTE
+======================================== */
+
+.form-section {
+    padding-bottom: 30px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid var(--border);
+
+    scroll-margin-top: 30px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 30px;
+}
+
+.section-icon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 15px;
+    background: var(--primary-light);
+    color: var(--primary);
+
     font-size: 22px;
 }
 
-.section-number {
+.section-caption {
     display: block;
 
-    font-size: 10px;
-    font-weight: 700;
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 800;
     letter-spacing: 1.5px;
 
-    color: var(--primary);
     margin-bottom: 5px;
 }
 
-h3 {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.4px;
+.section-heading h3 {
     color: var(--text);
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.6px;
+
     margin: 0;
 }
 
 
-/* =========================================
-   05 – BESCHRIFTUNGEN
-========================================= */
+/* ========================================
+   08 – LABELS
+======================================== */
 
 .form-label {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--text);
+
     margin-bottom: 9px;
 }
 
-.optional-label {
-    font-weight: 400;
-    font-size: 12px;
+.form-label > span {
+    color: var(--primary);
+}
+
+.form-label small {
+    font-size: 11px;
     color: var(--muted);
+    font-weight: 400;
 }
 
 .form-text {
-    font-size: 12px;
-    line-height: 1.6;
     color: var(--muted);
-    margin-top: 9px;
+    font-size: 11px;
+    margin-top: 10px;
 }
 
 .form-text i {
@@ -235,158 +445,166 @@ h3 {
 }
 
 
-/* =========================================
-   06 – EINGABEFELDER
-========================================= */
+/* ========================================
+   09 – EINGABEFELDER
+======================================== */
 
 .form-control,
 .form-select {
-    min-height: 49px;
+    min-height: 51px;
 
-    background-color: var(--input-background);
-    color: var(--text);
-
+    background-color: var(--input-bg);
     border: 1px solid var(--border);
     border-radius: 11px;
 
-    padding: 12px 15px;
-
+    color: var(--text);
     font-family: inherit;
-    font-size: 14px;
+    font-size: 13px;
+    font-weight: 500;
+
+    padding: 13px 15px;
 
     transition:
-        background-color 0.2s,
-        border-color 0.2s,
-        box-shadow 0.2s;
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
 }
 
 .form-select {
-    padding-right: 36px;
+    padding-right: 38px;
 }
 
 .form-control::placeholder {
-    color: #a19cab;
-    font-size: 13px;
+    color: #8b8496;
+    font-weight: 400;
 }
 
 .form-control:hover,
 .form-select:hover {
-    border-color: #b6a5d8;
+    border-color: #b9a5db;
 }
 
 .form-control:focus,
 .form-select:focus {
-    background: white;
+    background-color: white;
     color: var(--text);
 
     border-color: var(--primary);
 
     box-shadow:
-        0 0 0 4px rgba(112, 83, 179, 0.10);
+        0 0 0 4px rgba(121, 82, 199, 0.10);
 
     outline: none;
 }
 
 textarea.form-control {
-    min-height: 160px;
+    min-height: 175px;
+    line-height: 1.8;
     resize: vertical;
-    line-height: 1.7;
 }
 
 
-/* =========================================
-   07 – ICONS IN EINGABEFELDERN
-========================================= */
+/* ========================================
+   10 – INPUT-ICONS
+======================================== */
 
-.input-icon {
+.input-wrapper {
     position: relative;
 }
 
-.input-icon > i {
+.input-wrapper > i {
     position: absolute;
     top: 50%;
-    left: 15px;
+    left: 16px;
     transform: translateY(-50%);
 
+    color: #9385aa;
     font-size: 16px;
-    color: var(--muted);
-
     pointer-events: none;
+
     transition: color 0.2s;
 }
 
-.input-icon .form-control {
-    padding-left: 43px;
+.input-wrapper .form-control {
+    padding-left: 44px;
 }
 
-.input-icon:focus-within > i {
+.input-wrapper:focus-within > i {
     color: var(--primary);
 }
 
 
-/* =========================================
-   08 – KONTAKTAUSWAHL
-========================================= */
+/* ========================================
+   11 – KONTAKTAUSWAHL
+======================================== */
 
 .contact-options {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 15px;
+
     margin-top: 10px;
 }
 
-.contact-option {
+.contact-card {
+    position: relative;
+
     display: flex;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 12px;
 
-    background: var(--input-background);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    padding: 24px 15px;
 
-    padding: 17px;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
-.contact-option > i {
+.contact-card > i {
+    font-size: 25px;
     color: var(--primary);
-    font-size: 17px;
 }
 
-.contact-option span {
-    font-size: 14px;
-    font-weight: 500;
+.contact-card > span {
+    font-size: 13px;
+    font-weight: 700;
 }
 
-.contact-option:hover {
+.contact-card .form-check-input {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    margin: 0;
+}
+
+.contact-card:hover {
     border-color: var(--primary);
-    background: var(--primary-light);
+    transform: translateY(-2px);
 }
 
-.contact-option:has(input:checked) {
+.contact-card:has(input:checked) {
     background: var(--primary-light);
     border-color: var(--primary);
 
     box-shadow:
-        0 0 0 2px rgba(112, 83, 179, 0.08);
-}
-
-.contact-option .form-check-input {
-    margin: 0;
-    flex-shrink: 0;
+        0 0 0 2px rgba(121, 82, 199, 0.08);
 }
 
 
-/* =========================================
-   09 – CHECKBOXEN UND RADIO-BUTTONS
-========================================= */
+/* ========================================
+   12 – CHECKBOXEN UND RADIO-BUTTONS
+======================================== */
 
 .form-check-input {
     width: 18px;
     height: 18px;
-    border-color: #c9c2d6;
+
+    border-color: #c9bfd9;
     cursor: pointer;
 }
 
@@ -397,177 +615,212 @@ textarea.form-control {
 
 .form-check-input:focus {
     border-color: var(--primary);
-
     box-shadow:
-        0 0 0 4px rgba(112, 83, 179, 0.12);
+        0 0 0 4px rgba(121, 82, 199, 0.12);
 }
 
 .form-check-label {
-    font-size: 13px;
-    line-height: 1.7;
+    font-size: 12px;
+    line-height: 1.8;
     cursor: pointer;
 }
 
 
-/* =========================================
-   10 – DATEI-UPLOAD
-========================================= */
+/* ========================================
+   13 – DATEI-UPLOAD
+======================================== */
 
-.upload-box {
+.upload-area {
+    position: relative;
+
+    padding: 35px 25px;
     text-align: center;
 
-    padding: 25px;
+    background:
+        linear-gradient(
+            135deg,
+            #faf8ff,
+            #f3eefc
+        );
 
-    border: 2px dashed #d3c8e8;
-    border-radius: 15px;
-    background: var(--input-background);
+    border: 2px dashed #cbb9e9;
+    border-radius: 18px;
 
-    transition: all 0.2s ease;
+    transition: all 0.25s ease;
 }
 
-.upload-box:hover,
-.upload-box:focus-within {
-    background: #f4f0fd;
+.upload-area:hover,
+.upload-area:focus-within {
     border-color: var(--primary);
+    background: #eee7fb;
 }
 
 .upload-icon {
+    width: 65px;
+    height: 65px;
+
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 58px;
-    height: 58px;
+    margin: 0 auto 18px;
 
-    margin: 0 auto 20px;
-
-    border-radius: 17px;
-    background: var(--primary-light);
+    background: white;
     color: var(--primary);
 
-    font-size: 29px;
+    border-radius: 20px;
+    font-size: 30px;
+
+    box-shadow:
+        0 5px 15px rgba(121, 82, 199, 0.1);
 }
 
-.upload-box .form-control {
-    max-width: 100%;
+.upload-area h4 {
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.upload-area p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.upload-area .form-control {
     background: white;
+    max-width: 100%;
     font-size: 12px;
     text-align: left;
 }
 
 .form-control::file-selector-button {
     background: var(--primary-light);
-    color: var(--primary);
+    color: var(--primary-dark);
 
-    font-weight: 600;
-    font-size: 12px;
-
-    cursor: pointer;
+    font-weight: 700;
     border-color: var(--border);
+    cursor: pointer;
 }
 
-.form-control:hover:not(:disabled):not([readonly])
-::file-selector-button {
-    background: #e2d9f7;
+.form-control:hover:not(:disabled):not([readonly])::file-selector-button {
+    background: #e2d5f7;
+}
+
+.file-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 15px;
+    padding: 5px 10px;
+
+    border-radius: 6px;
+    background: white;
+
+    color: var(--primary);
+    font-size: 10px;
+    font-weight: 700;
 }
 
 
-/* =========================================
-   11 – DATENSCHUTZ
-========================================= */
+/* ========================================
+   14 – DATENSCHUTZ
+======================================== */
 
-.privacy-section {
-    border-bottom: none;
-    padding-bottom: 0;
-    margin-bottom: 25px;
-}
-
-.privacy-box {
-    padding: 22px;
-    border-radius: 13px;
+.privacy-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
 
     background: #f7f5fb;
-    border: 1px solid #e9e3f2;
+    border: 1px solid #e7e0f1;
+    border-radius: 14px;
+
+    padding: 22px;
 }
 
-.privacy-box p {
+.privacy-icon {
+    color: var(--primary);
+    font-size: 24px;
+}
+
+.privacy-card p {
+    color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
+
     margin-bottom: 16px;
 }
 
-.privacy-box .form-check {
-    padding-left: 28px;
-}
-
-a {
-    color: var(--primary);
-    font-weight: 500;
-    text-decoration: none;
-    transition: color 0.2s;
-}
-
-a:hover {
+.privacy-card a {
     color: var(--primary-dark);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.privacy-card a:hover {
     text-decoration: underline;
 }
 
-a .bi-box-arrow-up-right {
+.privacy-card a i {
     font-size: 10px;
-    margin-left: 3px;
 }
 
 
-/* =========================================
-   12 – ABSENDEN-BUTTON
-========================================= */
+/* ========================================
+   15 – ABSENDEN-BUTTON
+======================================== */
 
 .submit-area {
-    padding-top: 8px;
+    margin-top: 10px;
 }
 
 .btn-primary {
-    width: 100%;
+    position: relative;
 
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
 
-    position: relative;
+    width: 100%;
+    min-height: 58px;
 
-    background: linear-gradient(
-        110deg,
-        #7053b3,
-        #886bc8
-    );
+    padding: 18px 45px;
 
     border: none;
-    border-radius: 12px;
+    border-radius: 13px;
 
-    padding: 17px 35px;
+    background:
+        linear-gradient(
+            110deg,
+            #6742b1,
+            #9069db
+        );
 
     color: white;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
 
     box-shadow:
-        0 5px 15px rgba(112, 83, 179, 0.2);
+        0 8px 25px rgba(121, 82, 199, 0.25);
 
     transition: all 0.25s ease;
 }
 
 .btn-primary:hover {
-    background: linear-gradient(
-        110deg,
-        #594096,
-        #7053b3
-    );
+    background:
+        linear-gradient(
+            110deg,
+            #543297,
+            #7952c7
+        );
 
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 
     box-shadow:
-        0 8px 22px rgba(112, 83, 179, 0.3);
+        0 12px 30px rgba(121, 82, 199, 0.35);
 }
 
 .btn-primary:active {
@@ -575,26 +828,25 @@ a .bi-box-arrow-up-right {
 }
 
 .btn-primary:focus-visible {
-    outline: 3px solid #c5b5e9;
+    outline: 3px solid #bda3f0;
     outline-offset: 4px;
 }
 
-.submit-arrow {
+.button-arrow {
     position: absolute;
-    right: 20px;
+    right: 22px;
+
     transition: transform 0.2s ease;
 }
 
-.btn-primary:hover .submit-arrow {
-    transform: translateX(4px);
+.btn-primary:hover .button-arrow {
+    transform: translateX(5px);
 }
 
 
-/* =========================================
-   13 – FORMULARVALIDIERUNG
-========================================= */
-
-/* Ungültige Eingaben */
+/* ========================================
+   16 – VALIDIERUNG
+======================================== */
 
 .form-control:user-invalid,
 .form-select:user-invalid,
@@ -608,26 +860,50 @@ a .bi-box-arrow-up-right {
         0 0 0 4px rgba(220, 82, 101, 0.12);
 }
 
-/* Gültige Eingaben */
-
 .form-control:user-valid,
-.form-select:user-valid,
-.form-check-input:user-valid {
+.form-select:user-valid {
     border-color: var(--success);
 }
 
 .form-control:user-valid:focus,
 .form-select:user-valid:focus {
     box-shadow:
-        0 0 0 4px rgba(36, 150, 107, 0.12);
+        0 0 0 4px rgba(33, 150, 108, 0.12);
 }
 
 
-/* =========================================
-   14 – ANIMATIONEN
-========================================= */
+/* ========================================
+   17 – FOOTER
+======================================== */
 
-@keyframes fade-in {
+.form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 40px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.form-footer span:first-child {
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+}
+
+
+/* ========================================
+   18 – ANIMATIONEN
+======================================== */
+
+@keyframes appear {
     from {
         opacity: 0;
         transform: translateY(15px);
@@ -645,13 +921,38 @@ a .bi-box-arrow-up-right {
     *::after {
         animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
     }
 }
 
 
-/* =========================================
-   15 – TABLETS UND HANDYS
-========================================= */
+/* ========================================
+   19 – TABLET
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .application-layout {
+        grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .sidebar {
+        padding: 30px 18px;
+    }
+
+    .sidebar-intro h2 {
+        font-size: 30px;
+    }
+
+    .form-content {
+        padding: 35px 30px;
+    }
+}
+
+
+/* ========================================
+   20 – SMARTPHONE
+======================================== */
 
 @media (max-width: 768px) {
 
@@ -659,70 +960,100 @@ a .bi-box-arrow-up-right {
         padding: 12px;
     }
 
-    main.container {
-        border-radius: 18px;
+    .application-layout {
+        grid-template-columns: 1fr;
+        border-radius: 20px;
     }
 
-    .form-header {
-        padding: 32px 28px;
+    .sidebar {
+        position: relative;
+        top: 0;
+        min-height: auto;
+
+        margin: 8px;
+        padding: 25px;
+        border-radius: 16px;
     }
 
-    form {
-        padding: 30px 28px;
+    .sidebar-content {
+        min-height: auto;
+    }
+
+    .sidebar-intro {
+        margin: 30px 0 20px;
+    }
+
+    .sidebar-intro h2 {
+        font-size: 30px;
+    }
+
+    .section-navigation {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5px;
+    }
+
+    .section-navigation a {
+        font-size: 10px;
+    }
+
+    .section-navigation a > i {
+        display: none;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .form-content {
+        padding: 25px;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
     }
 
     .form-section {
-        padding-bottom: 22px;
         margin-bottom: 25px;
+        padding-bottom: 20px;
     }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 420px) {
 
-    body {
-        padding: 10px;
+    .form-content {
+        padding: 20px 16px;
     }
 
-    main.container {
-        margin-top: 10px !important;
-        margin-bottom: 10px !important;
-    }
-
-    .form-header {
-        padding: 28px 22px;
-    }
-
-    form {
-        padding: 25px 20px;
-    }
-
-    h3 {
-        font-size: 18px;
-    }
-
-    .section-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 19px;
-    }
-
-    .section-header {
-        gap: 12px;
-    }
-
-    .contact-options {
+    .section-navigation {
         grid-template-columns: 1fr;
     }
 
-    .upload-box {
-        padding: 18px;
+    .page-header h1 {
+        font-size: 25px;
     }
 
-    .privacy-box {
-        padding: 16px;
+    .section-heading h3 {
+        font-size: 17px;
     }
 
-    .submit-arrow {
+    .contact-options {
+        gap: 8px;
+    }
+
+    .upload-area {
+        padding: 25px 12px;
+    }
+
+    .privacy-card {
+        padding: 15px;
+    }
+
+    .privacy-icon {
+        display: none;
+    }
+
+    .button-arrow {
         display: none;
     }
 }
