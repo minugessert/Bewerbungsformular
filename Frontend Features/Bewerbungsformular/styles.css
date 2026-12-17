@@ -1,0 +1,1172 @@
+
+/* =========================================
+   FARBEN UND VARIABLEN
+========================================= */
+
+:root {
+
+    --background: #f4f5f9;
+    --white: #ffffff;
+    --text: #292b3d;
+    --muted: #737587;
+    --border: #e5e7ef;
+
+    /* Persönliche Angaben */
+
+    --purple: #8263ce;
+    --purple-light: #f1ebff;
+    --purple-dark: #6948b5;
+
+    /* Adresse und Kontakt */
+
+    --blue: #428dbe;
+    --blue-light: #e9f5ff;
+    --blue-dark: #286c99;
+
+    /* Bewerbungsunterlagen */
+
+    --green: #338c73;
+    --green-light: #e6f6ee;
+    --green-dark: #24735c;
+
+    /* Datenschutz */
+
+    --orange: #bb8235;
+    --orange-light: #fff3e1;
+    --orange-dark: #925e19;
+
+}
+
+
+/* =========================================
+   GRUNDEINSTELLUNGEN
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    margin: 0;
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #ede7fa 0%,
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            #e2edf8 0%,
+            transparent 35%
+        ),
+        var(--background);
+
+    background-attachment: fixed;
+
+    font-family: "DM Sans", Arial, sans-serif;
+
+    color: var(--text);
+
+    font-size: 14px;
+
+    -webkit-font-smoothing: antialiased;
+
+}
+
+h1,
+h2,
+h3 {
+
+    font-family: "Manrope", Arial, sans-serif;
+
+}
+
+::selection {
+
+    background: #ded0ff;
+    color: var(--text);
+
+}
+
+
+/* =========================================
+   HAUPTCONTAINER
+========================================= */
+
+.application-container {
+
+    width: 100%;
+
+    max-width: 1100px;
+
+    margin: 35px auto;
+
+    padding: 0 25px;
+
+    animation: fadeIn 0.5s ease-out;
+
+}
+
+
+/* =========================================
+   HAUPTÜBERSCHRIFT
+========================================= */
+
+.form-header {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+    padding: 5px 0;
+
+}
+
+.form-header h1 {
+
+    color: var(--text);
+
+    font-size: clamp(28px, 4vw, 40px);
+
+    font-weight: 800;
+
+    letter-spacing: -1.8px;
+
+    margin: 0 0 8px;
+
+}
+
+.form-header p {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin: 0;
+
+}
+
+.required-info {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin: 0 0 12px 3px;
+
+}
+
+.required-info span {
+
+    color: var(--purple);
+
+    font-weight: 700;
+
+}
+
+
+/* =========================================
+   INDIVIDUELLE ABSCHNITTSFARBEN
+========================================= */
+
+#personal {
+
+    --accent: var(--purple);
+    --accent-light: var(--purple-light);
+    --accent-dark: var(--purple-dark);
+
+}
+
+#contact {
+
+    --accent: var(--blue);
+    --accent-light: var(--blue-light);
+    --accent-dark: var(--blue-dark);
+
+}
+
+#documents {
+
+    --accent: var(--green);
+    --accent-light: var(--green-light);
+    --accent-dark: var(--green-dark);
+
+}
+
+#privacy {
+
+    --accent: var(--orange);
+    --accent-light: var(--orange-light);
+    --accent-dark: var(--orange-dark);
+
+}
+
+
+/* =========================================
+   FORMULARKARTEN
+========================================= */
+
+.form-section {
+
+    background: var(--white);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    margin-bottom: 18px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 4px 15px rgba(30, 30, 60, 0.035);
+
+    transition: box-shadow 0.25s ease;
+
+}
+
+.form-section:hover {
+
+    box-shadow:
+        0 6px 22px rgba(30, 30, 60, 0.065);
+
+}
+
+.section-body {
+
+    padding: 20px 24px;
+
+}
+
+
+/* =========================================
+   FARBIGE ABSCHNITTSÜBERSCHRIFTEN
+========================================= */
+
+.section-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 13px 22px;
+
+    background: var(--accent-light);
+
+    border-left: 5px solid var(--accent);
+
+}
+
+.section-icon {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 37px;
+
+    height: 37px;
+
+    flex-shrink: 0;
+
+    background: var(--accent-dark);
+
+    color: white;
+
+    border-radius: 10px;
+
+    font-size: 20px;
+
+}
+
+.section-heading h2 {
+
+    color: var(--accent-dark);
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    margin: 0;
+
+}
+
+.section-number {
+
+    margin-left: auto;
+
+    color: var(--accent-dark);
+
+    opacity: 0.7;
+
+    font-family: "Manrope", sans-serif;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+}
+
+
+/* =========================================
+   EINGABEFELDER UND BESCHRIFTUNGEN
+========================================= */
+
+.form-label {
+
+    color: #414355;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    margin-bottom: 7px;
+
+}
+
+.form-label > span {
+
+    color: var(--accent-dark);
+
+    font-weight: 700;
+
+}
+
+.form-control,
+.form-select {
+
+    min-height: 43px;
+
+    padding: 10px 13px;
+
+    border: 1px solid #dfe2ea;
+
+    border-radius: 9px;
+
+    background-color: #fafbfc;
+
+    color: var(--text);
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+
+}
+
+.form-select {
+
+    padding-right: 35px;
+
+    cursor: pointer;
+
+}
+
+.form-control::placeholder {
+
+    color: #858898;
+
+    font-size: 12px;
+
+}
+
+.form-control:hover,
+.form-select:hover {
+
+    background-color: white;
+
+    border-color: var(--accent);
+
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    background-color: white;
+
+    border-color: var(--accent);
+
+    box-shadow: 0 0 0 4px var(--accent-light);
+
+}
+
+.form-section .row {
+
+    --bs-gutter-x: 18px;
+
+    --bs-gutter-y: 15px;
+
+}
+
+input[type="date"] {
+
+    cursor: pointer;
+
+}
+
+
+/* =========================================
+   EINGABEFELDER MIT ICONS
+========================================= */
+
+.input-with-icon {
+
+    position: relative;
+
+}
+
+.input-with-icon > i {
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 13px;
+
+    transform: translateY(-50%);
+
+    font-size: 16px;
+
+    color: var(--accent);
+
+    pointer-events: none;
+
+}
+
+.input-with-icon .form-control {
+
+    padding-left: 38px;
+
+}
+
+
+/* =========================================
+   KONTAKTAUSWAHL
+========================================= */
+
+.contact-fieldset {
+
+    margin-top: 18px;
+
+}
+
+.contact-fieldset legend {
+
+    float: none;
+
+    width: auto;
+
+}
+
+.contact-radio {
+
+    position: absolute;
+
+    width: 1px;
+
+    height: 1px;
+
+    opacity: 0;
+
+}
+
+.contact-option {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-height: 44px;
+
+    padding: 10px 15px;
+
+    background: #fafbfc;
+
+    border: 1px solid #dfe2ea;
+
+    border-radius: 9px;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+
+}
+
+.contact-option > i {
+
+    color: var(--blue);
+
+    font-size: 17px;
+
+}
+
+.contact-option:hover {
+
+    background: var(--blue-light);
+
+    border-color: var(--blue);
+
+}
+
+.selection-check {
+
+    margin-left: auto;
+
+    opacity: 0;
+
+    transition: opacity 0.2s ease;
+
+}
+
+.contact-radio:checked + .contact-option {
+
+    background: var(--blue-light);
+
+    border-color: var(--blue);
+
+    color: var(--blue-dark);
+
+}
+
+.contact-radio:checked
++ .contact-option
+.selection-check {
+
+    opacity: 1;
+
+}
+
+.contact-radio:focus-visible + .contact-option {
+
+    outline: 3px solid var(--blue);
+
+    outline-offset: 3px;
+
+}
+
+
+/* =========================================
+   MOTIVATIONSSCHREIBEN
+========================================= */
+
+textarea.form-control {
+
+    min-height: 165px;
+
+    line-height: 1.7;
+
+    resize: vertical;
+
+}
+
+.textarea-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+}
+
+#charCount {
+
+    font-weight: 600;
+
+}
+
+
+/* =========================================
+   DATEI-UPLOAD
+========================================= */
+
+.upload-area {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 165px;
+
+    padding: 16px;
+
+    background: #f3faf6;
+
+    border: 1.5px dashed #9bcab7;
+
+    border-radius: 12px;
+
+    text-align: center;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+.upload-area:hover {
+
+    background: var(--green-light);
+
+    border-color: var(--green);
+
+}
+
+.upload-icon {
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    margin-bottom: 9px;
+
+    background: white;
+
+    border-radius: 12px;
+
+    color: var(--green);
+
+    font-size: 26px;
+
+    box-shadow:
+        0 3px 10px rgba(51, 140, 115, 0.1);
+
+}
+
+.upload-area h3 {
+
+    color: var(--green-dark);
+
+    font-size: 13px;
+
+    font-weight: 800;
+
+    margin-bottom: 4px;
+
+}
+
+.upload-area p {
+
+    color: var(--muted);
+
+    font-size: 11px;
+
+    margin-bottom: 12px;
+
+}
+
+.upload-area input {
+
+    width: 100%;
+
+    max-width: 300px;
+
+    min-height: auto;
+
+    padding: 8px;
+
+    background: white;
+
+    font-size: 11px;
+
+}
+
+.upload-area input::file-selector-button {
+
+    background: var(--green-light);
+
+    color: var(--green-dark);
+
+    border: none;
+
+    padding: 9px 12px;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+
+}
+
+.upload-area input:hover::file-selector-button {
+
+    background: #cdeadd;
+
+}
+
+
+/* =========================================
+   PORTFOLIO
+========================================= */
+
+.optional {
+
+    display: inline-block;
+
+    background: #eef0f5;
+
+    color: var(--muted);
+
+    padding: 3px 9px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    margin-left: 5px;
+
+}
+
+
+/* =========================================
+   DATENSCHUTZ
+========================================= */
+
+.privacy-box {
+
+    background: #fffcf7;
+
+    border: 1px solid #f1e3cb;
+
+    border-radius: 10px;
+
+    padding: 15px 18px;
+
+}
+
+.form-check {
+
+    margin: 0;
+
+}
+
+.form-check-input {
+
+    width: 18px;
+
+    height: 18px;
+
+    border-color: #d8b989;
+
+    cursor: pointer;
+
+}
+
+.form-check-input:checked {
+
+    background-color: var(--orange-dark);
+
+    border-color: var(--orange-dark);
+
+}
+
+.form-check-input:focus {
+
+    border-color: var(--orange);
+
+    box-shadow: 0 0 0 4px var(--orange-light);
+
+}
+
+.form-check-label {
+
+    color: #66605a;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+
+    padding-left: 5px;
+
+    cursor: pointer;
+
+}
+
+.form-check-label span {
+
+    color: var(--orange-dark);
+
+}
+
+.privacy-box a {
+
+    color: var(--orange-dark);
+
+    font-weight: 600;
+
+    text-decoration: underline;
+
+    text-underline-offset: 3px;
+
+}
+
+.privacy-box a:hover {
+
+    color: #65400d;
+
+}
+
+
+/* =========================================
+   ABSENDEN-BUTTON
+========================================= */
+
+.submit-area {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    padding: 5px 0 15px;
+
+}
+
+.submit-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 14px 25px;
+
+    background: linear-gradient(
+        135deg,
+        #7956c6,
+        #6948b5
+    );
+
+    color: white;
+
+    border: none;
+
+    border-radius: 11px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    box-shadow:
+        0 5px 15px rgba(130, 99, 206, 0.25);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+
+}
+
+.submit-btn:hover {
+
+    background: linear-gradient(
+        135deg,
+        #7952cc,
+        #57349f
+    );
+
+    color: white;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(130, 99, 206, 0.35);
+
+}
+
+.submit-btn:active {
+
+    color: white;
+
+    transform: translateY(0);
+
+}
+
+.submit-btn:focus-visible {
+
+    outline: 3px solid var(--purple);
+
+    outline-offset: 4px;
+
+}
+
+.arrow-icon {
+
+    margin-left: 10px;
+
+    transition: transform 0.2s ease;
+
+}
+
+.submit-btn:hover .arrow-icon {
+
+    transform: translateX(4px);
+
+}
+
+
+/* =========================================
+   FORMULARVALIDIERUNG
+========================================= */
+
+/* Ungültige Eingaben */
+
+.form-control:user-invalid,
+.form-select:user-invalid,
+.form-check-input:user-invalid {
+
+    border-color: #dc3545;
+
+}
+
+.form-control:user-invalid:focus,
+.form-select:user-invalid:focus {
+
+    box-shadow:
+        0 0 0 4px rgba(220, 53, 69, 0.1);
+
+}
+
+
+/* Gültige Eingaben */
+
+.form-control:user-valid,
+.form-select:user-valid {
+
+    border-color: #8dbfa9;
+
+}
+
+.form-control:user-valid:focus,
+.form-select:user-valid:focus {
+
+    box-shadow:
+        0 0 0 4px rgba(51, 140, 115, 0.1);
+
+}
+
+
+/* =========================================
+   ANIMATION BEIM LADEN
+========================================= */
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(8px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN – TABLET
+========================================= */
+
+@media (max-width: 992px) {
+
+    .application-container {
+
+        max-width: 850px;
+
+        margin: 25px auto;
+
+        padding: 0 20px;
+
+    }
+
+    .section-body {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN – SMARTPHONE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .application-container {
+
+        margin: 20px auto;
+
+        padding: 0 12px;
+
+    }
+
+    .form-header {
+
+        margin-bottom: 20px;
+
+    }
+
+    .form-header h1 {
+
+        font-size: 28px;
+
+        letter-spacing: -1px;
+
+    }
+
+    .form-header p {
+
+        font-size: 13px;
+
+    }
+
+    .form-section {
+
+        margin-bottom: 14px;
+
+        border-radius: 12px;
+
+    }
+
+    .section-heading {
+
+        padding: 12px 15px;
+
+        gap: 10px;
+
+    }
+
+    .section-heading h2 {
+
+        font-size: 14px;
+
+    }
+
+    .section-icon {
+
+        width: 33px;
+
+        height: 33px;
+
+        font-size: 17px;
+
+    }
+
+    .section-number {
+
+        font-size: 18px;
+
+    }
+
+    .section-body {
+
+        padding: 16px;
+
+    }
+
+    .form-control,
+    .form-select {
+
+        font-size: 16px;
+
+        min-height: 44px;
+
+    }
+
+    .submit-btn {
+
+        width: 100%;
+
+    }
+
+    .submit-area {
+
+        padding-top: 4px;
+
+    }
+
+}
+
+
+/* =========================================
+   BARRIEREARME ANIMATIONEN
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+
+    }
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+    }
+
+}
